@@ -1,12 +1,12 @@
 import unittest
 
-from evals.harness import cases
+from evals.harness import Row, cases
 from evals.relations.scoring import load, score, summarize
 
 
 class Evidence(unittest.TestCase):
     def test_partition(self):
-        used = []
+        used: list[str] = []
         for split in ("dev", "test"):
             rows = load(split)
             reports = {r["report"] for r in cases(split) if "report" in r}
@@ -17,8 +17,8 @@ class Evidence(unittest.TestCase):
 
     def test_joint(self):
         pages = {("a", 1): "motor", ("a", 2): "engine"}
-        ranking = [{"report": "a", "page": n} for n in [1, 2]]
-        case = {
+        ranking: list[Row] = [{"report": "a", "page": n} for n in [1, 2]]
+        case: Row = {
             "id": "pair",
             "evidence": [{**p, "anchor": pages["a", p["page"]]} for p in ranking],
         }

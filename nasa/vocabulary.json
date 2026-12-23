@@ -1,0 +1,67 @@
+{
+  "Mission": [
+    "Artemis I|Artemis 1", "Artemis II|Artemis 2", "Artemis", "Apollo",
+    "Exploration Flight Test 1|EFT-1", "Ascent Abort 2|AA-2", "Mars 2020",
+    "Lunar Reconnaissance Orbiter|LRO", "MISSE-11|Materials International Space Station Experiment (MISSE)–11",
+    "Aeroassist Flight Experiment|AFE", "SCEPTOR", "Surveyor", "Clementine"
+  ],
+  "Spacecraft": ["Orion", "Perseverance|Perseverance rover", "Space Launch System|SLS", "International Space Station|ISS", "Curiosity"],
+  "Aircraft": [
+    "Ingenuity|Mars Helicopter Ingenuity|Ingenuity Mars Helicopter|Mars Helicopter (MH) Ingenuity",
+    "Mars Science Helicopter|MSH", "Advanced Mars Helicopter|AMH", "Mars Highland Helicopter|MHH",
+    "X-57|X-57 Maxwell|X57", "Sample Recovery Helicopter|SRH", "MARV", "hexacopter|hexacopters"
+  ],
+  "Organization": [
+    "NASA|National Aeronautics and Space Administration", "Jet Propulsion Laboratory|JPL|NASA Jet Propulsion Laboratory",
+    "Ames Research Center|NASA Ames Research Center|NASA Ames|ARC", "Glenn Research Center|NASA Glenn Research Center|NASA Glenn|GRC",
+    "Langley Research Center|NASA Langley Research Center|NASA Langley|LaRC", "Armstrong Flight Research Center|NASA AFRC|AFRC",
+    "Johnson Space Center|NASA Johnson Space Center|JSC", "Kennedy Space Center|KSC", "Marshall Space Flight Center|MSFC",
+    "AeroVironment|AeroVironment Inc", "ATA Engineering", "Helden Aerospace", "University of Maryland",
+    "Sensenich", "Dytran Instruments", "Lockheed Martin", "Boeing", "Docan Ltd", "Simulant Development Lab"
+  ],
+  "Instrument": [
+    "Mars Environmental Dynamics Analyzer|MEDA", "wind sensor|wind sensors", "pressure sensor|pressure sensors",
+    "thermocouple|thermocouples", "accelerometer|accelerometers",
+    "impact hammer|impulse hammer", "radiometric infrared camera|infrared camera|IR camera",
+    "Return To Earth camera|Return To Earth (RTE) camera|RTE camera", "oscilloscope", "microdrill|micro-drill",
+    "mass spectrometer", "sampling arm", "spectrometer", "electrometer", "anemometer", "strain gauge|strain gauges"
+  ],
+  "Component": [
+    "rotor|rotors", "rotor blade|rotor blades|blades|blade", "rotor mast", "rotor arm|rotor arms|arm cylinder",
+    "foam core", "spar|spars", "airfoil|airfoils", "fuselage", "wing|wings", "nacelle|nacelles",
+    "battery|batteries", "solar cells|solar cell", "heat pipe|heat pipes", "radiator|radiators|radiator panels",
+    "face sheet|face sheets", "duct|ducts", "wire|wires", "cable|cables", "hinge pins|hinge pin", "hatch",
+    "LAS hatch", "side hatch", "hinge|hinges", "latches|latch", "O-ring|O-rings", "seal|seals", "electrodes",
+    "Forward Bay Cover|FBC cover", "Forward Bay Cover (FBC) pilot parachutes", "drogue parachutes|drogue parachute", "main parachutes|main parachute",
+    "high lift motor controller|HLMC|high-lift motor controller", "cruise motor controller|cruise motor controllers|CMC|CMCs",
+    "cruise motor|cruise motors", "high lift motor|high lift motors|high-lift motor|high-lift motors",
+    "cold plate", "control computer", "fiber optic link", "Parallel PowerCable|PPC", "camera lenses", "brush|brushes"
+  ],
+  "System": [
+    "Launch Abort System|LAS", "Crew Module|CM", "Service Module|SM", "Landing and Recovery System|LRS",
+    "Guidance Navigation and Control|GNC|GN&C|Guidance, Navigation, and Control",
+    "Vertical Solar Array Technology|VSAT", "electrodynamic dust shield|EDS",
+    "thermal management system", "pneumatic system", "flight software"
+  ],
+  "Phenomenon": [
+    "electromagnetic interference|EMI","conducted emissions","adhesion","abrasion","infiltration",
+    "dust deposition", "dust devils", "wind gusts|wind gust", "crosswind", "turbulence", "laminar separation",
+    "drag", "galling", "skip entry|skip re-entry", "splashdown", "dust accumulation", "electrostatic charging",
+    "vibration", "solar wind","wind measurements","electrical grounding", "heat transfer", "erosion", "oscillation", "leakage", "plasma sheath"
+  ],
+  "Property": [
+    "rotor diameter", "rotor radius", "rotor speed", "tip speed", "airspeed", "wind speed", "blade twist", "solidity",
+    "sampling frequency", "switching frequency", "sweep amplitude", "voltage", "density", "temperature",
+    "pressure", "mass", "altitude", "speed", "frequency", "efficiency","peak stress|peak stresses",
+    "noise floor", "coherence", "payload", "solar absorptivity","heat rejection","conductivity", "emissivity","lift coefficient","drag coefficient",
+    "Mach number", "Reynolds number|Reynolds numbers", "endurance","hover time", "range","thickness ratio",
+    "angle of attack", "specific heat", "velocity","heat flux","launch load|launch loads","thrust","leak rate"
+  ],
+  "Material": ["carbon fiber", "lunar dust|lunar regolith","JSC-1A","polyurethane","silicon carbide|SiC","aluminum","Graphite Fiber Reinforced Composite|GFRC","foam","titanium","copper","stainless steel","silicone"],
+  "Place": ["Jezero Crater","Mawrth Vallis","Neretva Vallis","Arabia Terra","Mars|Martian","Moon","Earth","Pacific Ocean","San Diego","lunar south pole","Martian highlands"],
+  "Facility": ["EMI Laboratory","Reverberant Acoustic Test Facility|RATF","VF-13","Hangar 4840","Space Simulator","wind tunnel"],
+  "Experiment": ["ground vibration test|GVT","Risk of Radiator-Dust Demonstration|R2D2","EMI test|EMI testing|EMI tests","Monte Carlo simulations|Monte Carlo simulation","Tandem testing"],
+  "Method": ["fixed-base correction|fixed base correction","LASSO","Joint Input Output|JIO","Direct Method","Fast Fourier Transform|FFT","Dryden","Apollo Final Phase","numeric predictor corrector|NPC","finite element analysis|FEA","computational fluid dynamics|CFD","frequency sweep|frequency sweeps","CAMRAD II|CAMRADII"],
+  "Software": ["PredGuid","MATLAB","SOLIDWORKS","Abaqus/CAE|Abaqus","ANTARES","HeldenMesh","USM3D","GridTool","VGRID","POSTGRID","TetrUSS","Easy 5","XROTOR","BSPGen","SimLab","CIFER","STAR-CCM+"],
+  "Standard": ["MIL-STD-461G","DO-160G","CE102","MIL-STD-704","MIL-F-8785"]
+}
