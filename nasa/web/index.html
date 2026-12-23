@@ -19,6 +19,11 @@
 <textarea required maxlength="500" rows="2" aria-label="Question" placeholder="Ask a question about these reports" id="q"></textarea>
 <button class="primary" id="submit" disabled>Search <span aria-hidden="true">↗</span></button>
 </form>
+<div class="modes">
+<label><input type="checkbox" id="ontology"> Experimental ontology</label>
+<button id="explore">Explore relations</button>
+</div>
+<p id="hint" hidden>Ask two linked questions. Check both excerpts against the source pages.</p>
 <div id="status" role="status"></div>
 <section id="result" hidden>
 <div class="evidence">
@@ -30,14 +35,27 @@
 </div>
 <button id="preview" aria-label="Enlarge cited page"><canvas id="thumb"></canvas></button>
 </section>
+<section id="pair" hidden aria-live="polite"></section>
 <section id="examples">
 <h2>Example questions</h2>
+<div id="linkedExamples" hidden>
+<button>Where did Flights 68 and 69 take place and which leg showed the best coherence across the frequency range?</button>
+<button>Which sensors are included in MEDA, and why could the team no longer get direct wind measurements from Perseverance?</button>
+</div>
 <button>How close to the landing target was Orion required to land?</button>
 <button>How did the sweep amplitude on Flight 69 differ from Flight 68?</button>
 <button>Which lunar regolith simulant was used in preliminary R2D2 tests?</button>
 <button>How far below the limit were noise floor measurements with the HLMC unpowered?</button>
 </section>
 </main>
+<dialog id="graph" aria-labelledby="graphTitle">
+<div class="bar"><h2 id="graphTitle">Explore relations</h2><button class="close">Close</button></div>
+<div class="actions">
+<input id="term" type="search" aria-label="Entity" placeholder="Entity or alias, e.g. JPL">
+<select id="mode" aria-label="Evidence type"><option value="0">Relations</option><option value="1">Mentions</option></select>
+</div>
+<p id="count" role="status"></p><div id="facts"></div>
+</dialog>
 <dialog id="library" aria-labelledby="libtitle">
 <div class="bar"><h2 id="libtitle">Report library</h2><button class="close">Close</button></div>
 <input type="search" id="filter" placeholder="Filter by title, topic or NTRS ID" aria-label="Filter reports">

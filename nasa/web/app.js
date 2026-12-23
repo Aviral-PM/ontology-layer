@@ -84,7 +84,75 @@ el("browse").onclick = () => {
 };
 el("filter").oninput = list;
 
+function element(tag, text, cls) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  if (cls) item.className = cls;
+  return item;
+}
+
+function showEvidence(parent, claim, quote, cite) {
+  const row = document.createElement("article");
+  const doc = docs.get(cite.report);
+  if (claim) row.append(element("h3", claim));
+  row.append(element("blockquote", quote), element("p", doc.title));
+  const actions = element("div", "", "actions");
+  const view = element("button", "View page " + cite.page);
+  view.onclick = () => openPage(doc, cite.page);
+  const pdf = element("a", "NASA PDF ↗");
+  pdf.href = cite.url;
+  pdf.target = "_blank";
+  pdf.rel = "noreferrer";
+  actions.append(view, pdf, element("span", "NTRS " + cite.report, "mono"));
+  row.append(actions);
+  parent.append(row);
+}
+
+let lookup = 0;
+async function showFacts() {
+  const token = ++lookup;
+  const target = el("facts");
+  const mode = el("mode").value;
+  const query = new URLSearchParams({term:el("term").value, mentions:mode});
+  target.replaceChildren();
+  el("count").textContent = "Searching…";
+  try {
+    const response = await fetch("/api/facts?" + query);
+    const rows = await response.json();
+    if (token !== lookup) return;
+    if (!response.ok) throw new Error(rows.error);
+    el("count").textContent = rows.length === 40 ? "Showing the first 40 matches. Refine your search." :
+      rows.length ? rows.length + (rows.length === 1 ? " match" : " matches") : "No matches. Try a broader term or switch to mentions.";
+    for (const r of rows) {
+      const claim = mode === "1" ? r.label + " · " + r.kind :
+        [r.source, r.predicate.replaceAll("_"," "), r.target].join(" → ");
+      showEvidence(target, claim, r.quote, r);
+    }
+  } catch {
+    if (token === lookup) el("count").textContent = "Graph unavailable. Run make ontology and restart the server.";
+  }
+}
+el("explore").onclick = () => {
+  el("graph").showModal();
+  el("term").focus();
+  showFacts();
+};
+el("term").oninput = el("mode").onchange = showFacts;
+el("ontology").onchange = () => {
+  el("hint").hidden = el("linkedExamples").hidden = !el("ontology").checked;
+  for (const button of document.querySelectorAll("#examples > button")) button.hidden = el("ontology").checked;
+  question.oninput();
+};
+
 function display(result, token) {
+  if (result.parts?.length) {
+    const pair = el("pair");
+    el("status").textContent = "";
+    pair.replaceChildren(element("h2", "Pages linked by " + result.bridge.label));
+    for (const part of result.parts) showEvidence(pair, "", part.answer, part.citation);
+    pair.hidden = false;
+    return;
+  }
   const cite = result.citation;
   if (!cite) {
     el("status").textContent = "I couldn’t find enough evidence in these reports to answer.";
@@ -115,7 +183,7 @@ function display(result, token) {
 
 question.oninput = () => {
   ++requestId;
-  el("result").hidden = true;
+  el("pair").hidden = el("result").hidden = true;
   el("examples").hidden = false;
   el("status").textContent = "";
   el("submit").disabled = !docs.size;
@@ -134,15 +202,15 @@ document.querySelectorAll("#examples button").forEach(b => b.onclick = () => {
 form.onsubmit = async e => {
   e.preventDefault();
   const token = ++requestId;
-  el("result").hidden = el("examples").hidden = true;
+  el("pair").hidden = el("result").hidden = el("examples").hidden = true;
   el("submit").disabled = true;
   el("status").textContent = "Searching reports…";
   try {
     const response = await fetch("/api/search", {method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({question:question.value})});
+      body:JSON.stringify({question:question.value, ontology:el("ontology").checked})});
     const result = await response.json();
     if (token !== requestId) return;
-    if (!response.ok) throw Error(result.error);
+    if (!response.ok) { el("status").textContent = result.error; return; }
     display(result, token);
   } catch {
     if (token === requestId) el("status").textContent = question.value.trim() ?
@@ -152,9 +220,9 @@ form.onsubmit = async e => {
   }
 };
 
-el("browse").disabled = true;
+el("explore").disabled = el("browse").disabled = true;
 fetch("/api/reports").then(r => r.json()).then(items => {
   for (const doc of items) docs.set(doc.id, doc);
   el("summary").textContent = "Search " + docs.size + " reports on Mars helicopters, Orion, the X-57 and lunar dust.";
-  el("browse").disabled = el("submit").disabled = false;
+  el("explore").disabled = el("browse").disabled = el("submit").disabled = false;
 }).catch(() => { el("summary").textContent = "Library unavailable. Check the local server and reload."; });

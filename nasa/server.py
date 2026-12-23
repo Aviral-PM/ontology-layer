@@ -2,13 +2,18 @@
 
 import json
 import re
+import sqlite3
 import threading
+from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import pypdfium2 as pdf
 
 from nasa.corpus import RAW, digest
+from nasa.explore import find
+from nasa.linked import Linked
 from nasa.search import Engine
 
 WEB = Path(__file__).with_name("web")
@@ -39,6 +44,10 @@ def render_page(report: str, page: int) -> tuple[bytes, int, int]:
 
 
 def app(engine: Engine, port: int) -> ThreadingHTTPServer:
+    @lru_cache(maxsize=1)
+    def linked() -> Linked:
+        return Linked(engine)
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -66,6 +75,26 @@ def app(engine: Engine, port: int) -> ThreadingHTTPServer:
             if self.path in ASSETS:
                 name, mime = ASSETS[self.path]
                 self.send((WEB / name).read_bytes(), mime)
+                return
+            if self.path.partition("?")[0] == "/api/facts":
+                try:
+                    params = parse_qs(urlsplit(self.path).query, max_num_fields=6)
+                    result = find(
+                        params.get("term", [""])[0],
+                        predicate=params.get("predicate", [""])[0],
+                        report=params.get("report", [""])[0],
+                        kind=params.get("kind", [""])[0],
+                        occurrences=params.get("mentions", [""])[0] == "1",
+                        limit=40,
+                    )
+                    self.respond(result)
+                except (OSError, sqlite3.Error, ValueError):
+                    self.respond(
+                        {
+                            "error": "Check filters or run make ontology and restart the server."
+                        },
+                        400,
+                    )
                 return
             if self.path == "/api/reports":
                 self.respond(list(engine.docs.values()))
@@ -96,7 +125,20 @@ def app(engine: Engine, port: int) -> ThreadingHTTPServer:
                     body.get("question"), str
                 ):
                     raise ValueError
-                result = engine.ask(body["question"])
+                if (
+                    not isinstance(body.get("ontology", False), bool)
+                    or not 0 < len(body["question"].strip()) <= 500
+                ):
+                    raise ValueError
+                if body.get("ontology"):
+                    try:
+                        result = linked().ask(body["question"])
+                    except (OSError, sqlite3.Error, ValueError):
+                        return self.respond(
+                            {"error": "Run make ontology and restart the server."}, 503
+                        )
+                else:
+                    result = engine.ask(body["question"])
             except ValueError:
                 return self.respond(
                     {"error": "Enter a question of 1 to 500 characters."}, 400

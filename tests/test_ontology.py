@@ -87,3 +87,12 @@ class Extraction(unittest.TestCase):
                 "Where did Flight 69 occur, and what was the pilot's favorite song?"
             )["parts"]
         )
+
+
+class Replay(unittest.TestCase):
+    def test_all_archived_scores(self):
+        from evals.relations.audit import audit
+
+        self.assertEqual(
+            audit(), json.loads(Path("results/relations/audit.json").read_text())
+        )

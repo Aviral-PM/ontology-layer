@@ -85,3 +85,18 @@ body:has(dialog[open]){overflow:hidden}
   dialog{padding:0 12px 12px}
   .bar{gap:8px}
 }
+.modes,.modes label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.modes{justify-content:space-between;margin-top:12px}
+.modes label{cursor:pointer;min-height:44px}
+#ontology{accent-color:var(--accent);margin:0;min-height:0;width:18px;height:18px}
+#term{flex:1;min-width:160px}
+#mode{border:1px solid var(--line);border-radius:var(--control);background:var(--panel);color:inherit;font:inherit;padding:8px;min-height:44px}
+#hint,#count{font-size:14px}
+article{margin-top:16px;border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}
+article p{font-size:14px;margin:0 0 12px}
+article blockquote{margin:8px 0 16px;font-size:18px;padding-left:16px}
+#facts blockquote{font-size:16px;letter-spacing:0}
+#pair h2{font-size:24px}
+#pair{margin-top:24px}
+#pair h2,#graphTitle{overflow-wrap:anywhere}
+@media(max-width:420px){.modes,.modes label,.modes button{font-size:13px}}

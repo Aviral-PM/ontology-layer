@@ -28,3 +28,15 @@ test:
 check: lint typecheck test build
 browser:
 	node tests/browser.cjs
+
+.PHONY: ontology relation-dev relation-test
+ontology:
+	$(PY) -m nasa ontology
+relation-dev:
+	$(PY) -m evals.relations.run --output data/relation-dev-$$(date +%s).json
+relation-test:
+	$(PY) -m evals.relations.run --held-out --output data/relation-test-$$(date +%s).json
+
+.PHONY: audit
+audit:
+	$(PY) -m evals.relations.audit

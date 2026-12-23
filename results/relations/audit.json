@@ -1,0 +1,18 @@
+{
+  "logical_sha256": "8fd8a7ef8a8ecd382b6185fa98f2701a0c92496e5c6e484af89b60ca28abc72c",
+  "unique_spans": 12171,
+  "unique_triples": 142,
+  "edge_reports": 18,
+  "edge_pages": 132,
+  "entities_without_mentions": 0,
+  "type_count": 20,
+  "predicate_count": 18,
+  "dev": {
+    "original_identical": 34,
+    "predictions_checked": 160
+  },
+  "test": {
+    "original_identical": 34,
+    "predictions_checked": 172
+  }
+}
