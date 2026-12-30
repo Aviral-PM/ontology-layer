@@ -1,5 +1,7 @@
 # Ontology layer for NASA report search
 
+[![Tests and evaluations](https://github.com/Aviral-PM/ontology-layer/actions/workflows/evals.yml/badge.svg?branch=main)](https://github.com/Aviral-PM/ontology-layer/actions/workflows/evals.yml)
+
 Does linking evidence across reports beat splitting the same question into two searches? I kept the simpler search as the default after testing both approaches on 16 answerable and 10 unsupported questions.
 
 The archived experiment records the original baseline as `922f22e`. Its [public equivalent](https://github.com/Aviral-PM/ontology-layer/commit/78430aed45a4460ca8faa07c8e7aec4da81d7d82) has the same file tree after the author email rewrite. The original evaluation files and hashes are preserved.
