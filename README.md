@@ -1,4 +1,8 @@
-# NASA report search
+# Ontology layer for NASA report search
+
+Does linking evidence across reports beat splitting the same question into two searches? I kept the simpler search as the default after testing both approaches on 16 answerable and 10 unsupported questions.
+
+The archived experiment records the original baseline as `922f22e`. Its [public equivalent](https://github.com/Aviral-PM/ontology-layer/commit/78430aed45a4460ca8faa07c8e7aec4da81d7d82) has the same file tree after the author email rewrite. The original evaluation files and hashes are preserved.
 
 **The original engine stays the default.** On the [held-out relation set](results/relations/test.json), the ontology answered 11 of 16 questions with both source pages. It missed the citation requirement with 25/28 valid citations (89.3% against 95%). Splitting the same questions without the graph at matched score cutoffs completed 12/16.
 
@@ -51,7 +55,7 @@ make ontology
 make serve
 ```
 
-Open [report search](http://127.0.0.1:8765/). Choose **Explore relations** for evidence lookup or **Experimental ontology** for linked questions.
+Open report search at `http://127.0.0.1:8765/`. Choose **Explore relations** for evidence lookup or **Experimental ontology** for linked questions.
 
 ```sh
 .venv/bin/python -m nasa facts Ingenuity --predicate developed_by
